@@ -1,17 +1,35 @@
-# ashare-research-agent
+# A-Share Research Agent
 
-English · [简体中文](README.md)
+[简体中文](README.md) · **English**
 
-**A-share market research agent prototype.**
+Submit a filing or earnings report and follow how the service routes the task, plans the analysis and returns supporting quotes.
 
-Use synthetic examples to explore the research workflow and its client/server structure.
+## Quick start
 
-## Getting started
+In a Python 3.11+ virtual environment, start the FastAPI backend from the repository root.
 
-Read the repository setup and use local sample data when exploring the API.
+```sh
+cd backend
+python -m pip install -e .
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
 
-See the [project setup and source notes](README.md) for its configuration and runtime details.
+Visit http://127.0.0.1:8000/docs. Check `GET /api/v1/ping` for pong. Submit title and content to `POST /api/v1/analyze` and verify the returned quotes against the source.
 
-## Project entry point
+## Sample filing request
 
-[backend](backend)
+`POST /api/v1/analyze`
+
+```json
+{"title":"测试公告","content":"公司试制了两台样机。"}
+```
+
+The local response selects `announcement` and identifies the two prototype units as a key point.
+
+## Usage notes
+
+The prototype expects caller-supplied text. Filing ingestion, live quotes and full model integration need additional work. Use it to inspect the processing pipeline.
+
+## Files and resources
+
+[backend/app/api/routes.py](backend/app/api/routes.py) · [backend/app/services/pipeline.py](backend/app/services/pipeline.py) · [backend/app/schemas/tasks.py](backend/app/schemas/tasks.py) · [docs/project-scope.md](docs/project-scope.md)
