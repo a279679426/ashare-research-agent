@@ -1,6 +1,8 @@
 # A-Share Research Agent
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Project details](https://a279679426.github.io/en/ashare-research-agent.html)
+
+## How do I trace an agent’s answer back to a passage in a Chinese company filing?
 
 Submit a filing or earnings report and follow how the service routes the task, plans the analysis and returns supporting quotes.
 
@@ -27,6 +29,8 @@ Visit http://127.0.0.1:8000/docs. Check `GET /api/v1/ping` for pong. Submit titl
 The local response selects `announcement` and identifies the two prototype units as a key point.
 
 ## Usage notes
+
+Checked ping and analysis responses with a local test client.
 
 The prototype expects caller-supplied text. Filing ingestion, live quotes and full model integration need additional work. Use it to inspect the processing pipeline.
 

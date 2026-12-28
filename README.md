@@ -1,6 +1,8 @@
 # A 股研究 Agent
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [项目详情](https://a279679426.github.io/ashare-research-agent.html)
+
+## 让 AI 读上市公司公告，怎么核对它引用的原文？
 
 输入一份公告或财报文本，观察任务如何分流、制定分析步骤并返回带引文的证据。
 
@@ -27,6 +29,8 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 在本地样例中，任务类型是 `announcement`，关键点包含「公司试制了两台样机」。
 
 ## 使用说明
+
+通过本地测试客户端核对 ping 和公告分析响应。
 
 原型依赖调用者提供正文。公告采集、实时行情与完整模型接入需要额外开发。示例适合验证任务流程。
 
